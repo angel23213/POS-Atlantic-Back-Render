@@ -1,0 +1,1014 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "2.0.0",
+    "title": "API POS Marisquería",
+    "description": "Especificación interactiva de la API REST del Punto de Venta (POS) para Marisquería (orquestación en Node.js/Express + catálogo e inventario en FastAPI/Supabase)."
+  },
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Productos",
+      "description": "Consulta pública del menú (vía FastAPI) y operaciones de gestión de productos"
+    },
+    {
+      "name": "Usuarios",
+      "description": "Sincronización y administración de empleados y roles (administrador, vendedor, consultor)"
+    },
+    {
+      "name": "Pedidos",
+      "description": "Comandas, cobro, cierre de caja, historial y reportes PDF"
+    },
+    {
+      "name": "Inventario",
+      "description": "Existencias de almacén (insumos) y ajustes manuales"
+    },
+    {
+      "name": "Pagos",
+      "description": "Registro de pagos/egresos y sincronización de insumos"
+    },
+    {
+      "name": "Proveedores",
+      "description": "Catálogo de proveedores y baja lógica"
+    },
+    {
+      "name": "Impresión",
+      "description": "Estado del módulo de impresión, encendido/apagado y cola de tickets"
+    }
+  ],
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "Ingrese el token JWT obtenido de Firebase Auth como: 'Bearer <token>'. En modo MOCK: 'Bearer admin-token' (administrador), 'Bearer vendedor-token' o cualquier otro valor (vendedor), y 'Bearer consultor-token' (consultor)."
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "paths": {
+    "/api/productos": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Consulta pública del catálogo de productos activos (desde FastAPI)",
+        "security": [],
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "description": "Filtro opcional por categoría de producto",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "buscar",
+            "in": "query",
+            "description": "Búsqueda opcional por texto en el catálogo",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de productos activos"
+          },
+          "500": {
+            "description": "Error al consultar el servicio de productos"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Registra un nuevo producto (Solo Administrador)",
+        "consumes": [
+          "multipart/form-data",
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del producto a registrar",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProductInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Producto creado"
+          },
+          "400": {
+            "description": "Datos de entrada inválidos"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido (Requiere rol administrador)"
+          }
+        }
+      }
+    },
+    "/api/productos/{id}": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Consulta individual de un producto por ID entero (desde FastAPI)",
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID entero positivo del producto",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle del producto"
+          },
+          "400": {
+            "description": "ID inválido"
+          },
+          "404": {
+            "description": "Producto no encontrado o inactivo"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Actualiza la información de un producto (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del producto",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos a actualizar",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProductInput"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Producto actualizado"
+          },
+          "400": {
+            "description": "Datos o valores numéricos inválidos"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido (Requiere rol administrador)"
+          },
+          "404": {
+            "description": "Producto no encontrado o inactivo"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Baja lógica de un producto (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del producto",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Producto dado de baja lógica"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido (Requiere rol administrador)"
+          },
+          "404": {
+            "description": "Producto no encontrado"
+          }
+        }
+      }
+    },
+    "/api/productos/{id}/vender": {
+      "post": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Venta directa de producto (Vendedor / Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del producto",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "cantidad": {
+                  "type": "integer",
+                  "default": 1,
+                  "description": "Cantidad de unidades a descontar"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Venta procesada y stock actualizado"
+          },
+          "400": {
+            "description": "Cantidad inválida o stock insuficiente"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Producto no encontrado o inactivo"
+          }
+        }
+      }
+    },
+    "/api/usuarios/sync": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Sincroniza el usuario autenticado de Firebase con MongoDB",
+        "responses": {
+          "200": {
+            "description": "Usuario ya registrado"
+          },
+          "201": {
+            "description": "Nuevo usuario sincronizado"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        }
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Lista todos los usuarios (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Lista de usuarios"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Registra o habilita un empleado (Solo Administrador)",
+        "responses": {
+          "201": {
+            "description": "Empleado creado"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/usuarios/permisos": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Consulta el catálogo de permisos por rol (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Permisos disponibles"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/pedidos": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Crea un pedido activo y descuenta inventario en FastAPI (Vendedor / Administrador)",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderCreateInput"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Pedido registrado con éxito"
+          },
+          "400": {
+            "description": "Datos inválidos o stock insuficiente"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "409": {
+            "description": "La mesa ya tiene un pedido activo"
+          }
+        }
+      }
+    },
+    "/api/pedidos/activos": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Obtiene comandas activas (Vendedor / Administrador)",
+        "responses": {
+          "200": {
+            "description": "Lista de pedidos activos"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/pedidos/{id}": {
+      "put": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Agrega platillos a una comanda activa (Vendedor / Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "productosNuevos"
+              ],
+              "properties": {
+                "productosNuevos": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/OrderItemInput"
+                  }
+                },
+                "imprimir": {
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comanda actualizada"
+          },
+          "400": {
+            "description": "Datos inválidos o stock insuficiente"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Pedido activo no encontrado"
+          }
+        }
+      }
+    },
+    "/api/pedidos/{id}/cobrar": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Cobra y finaliza una comanda activa (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "descuento": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    5,
+                    10,
+                    20,
+                    50,
+                    100
+                  ],
+                  "default": 0
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cuenta cobrada y comanda finalizada"
+          },
+          "400": {
+            "description": "Descuento no válido"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Pedido activo no encontrado"
+          }
+        }
+      }
+    },
+    "/api/pedidos/cierre-caja": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Ejecuta el cierre de caja del día (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Cierre de caja calculado"
+          },
+          "400": {
+            "description": "Existen comandas activas sin cerrar"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/pedidos/semana": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Obtiene el historial de pedidos finalizados de los últimos 7 días (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Historial semanal"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/pedidos/reporte-pdf": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Genera reporte financiero en PDF (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "tipo"
+              ],
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "diario",
+                    "semanal",
+                    "mensual"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reporte PDF generado"
+          },
+          "400": {
+            "description": "Tipo de reporte inválido"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/pedidos/mis-pedidos-hoy": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Obtiene los pedidos del vendedor autenticado en el día (Vendedor / Administrador)",
+        "responses": {
+          "200": {
+            "description": "Pedidos del día del vendedor"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/inventario": {
+      "get": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Lista insumos del almacén (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de insumos"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/inventario/{id}/ajustar": {
+      "post": {
+        "tags": [
+          "Inventario"
+        ],
+        "summary": "Ajuste manual de stock de insumo (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "cantidad",
+                "tipo_ajuste",
+                "motivo"
+              ],
+              "properties": {
+                "cantidad": {
+                  "type": "number",
+                  "example": 2.5
+                },
+                "tipo_ajuste": {
+                  "type": "string",
+                  "enum": [
+                    "Entrada",
+                    "Salida"
+                  ]
+                },
+                "motivo": {
+                  "type": "string",
+                  "example": "Merma por conservación en refrigeración"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ajuste aplicado"
+          },
+          "400": {
+            "description": "Datos inválidos, motivo corto o stock insuficiente"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Insumo no encontrado"
+          }
+        }
+      }
+    },
+    "/api/pagos": {
+      "get": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Obtiene pagos/egresos del día (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Lista de pagos del día"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Pagos"
+        ],
+        "summary": "Registra un pago/egreso y sincroniza insumos (Solo Administrador)",
+        "responses": {
+          "201": {
+            "description": "Pago registrado"
+          },
+          "400": {
+            "description": "Datos o montos inconsistentes"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/proveedores": {
+      "get": {
+        "tags": [
+          "Proveedores"
+        ],
+        "summary": "Lista proveedores activos (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Lista de proveedores"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Proveedores"
+        ],
+        "summary": "Crea un proveedor (Solo Administrador)",
+        "responses": {
+          "201": {
+            "description": "Proveedor creado"
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/proveedores/{id}": {
+      "put": {
+        "tags": [
+          "Proveedores"
+        ],
+        "summary": "Actualiza un proveedor activo (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proveedor actualizado"
+          },
+          "400": {
+            "description": "Teléfono inválido"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Proveedor no encontrado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Proveedores"
+        ],
+        "summary": "Baja lógica de un proveedor sin pagos asociados (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proveedor dado de baja"
+          },
+          "400": {
+            "description": "Tiene pagos asociados"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          },
+          "404": {
+            "description": "Proveedor no encontrado"
+          }
+        }
+      }
+    },
+    "/api/impresion/estado": {
+      "get": {
+        "tags": [
+          "Impresión"
+        ],
+        "summary": "Consulta estado de impresión y cola (Vendedor / Administrador)",
+        "responses": {
+          "200": {
+            "description": "Estado de impresión"
+          },
+          "401": {
+            "description": "No autorizado"
+          }
+        }
+      }
+    },
+    "/api/impresion/habilitada": {
+      "put": {
+        "tags": [
+          "Impresión"
+        ],
+        "summary": "Habilita o deshabilita la impresión de tickets (Solo Administrador)",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "habilitada"
+              ],
+              "properties": {
+                "habilitada": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado actualizado"
+          },
+          "400": {
+            "description": "Valor inválido"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    },
+    "/api/impresion/cola": {
+      "delete": {
+        "tags": [
+          "Impresión"
+        ],
+        "summary": "Cancela tickets pendientes en cola (Solo Administrador)",
+        "responses": {
+          "200": {
+            "description": "Cola procesada"
+          },
+          "400": {
+            "description": "No disponible o error al cancelar"
+          },
+          "401": {
+            "description": "No autorizado"
+          },
+          "403": {
+            "description": "Prohibido"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "ProductInput": {
+      "type": "object",
+      "required": [
+        "nombre",
+        "descripcion",
+        "costo_elaboracion",
+        "precio",
+        "inventario",
+        "categoria"
+      ],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "Tacos de Camarón Capeado"
+        },
+        "descripcion": {
+          "type": "string",
+          "example": "Deliciosos tacos de camarón rebosados estilo Ensenada con aderezo y col."
+        },
+        "costo_elaboracion": {
+          "type": "number",
+          "format": "float",
+          "example": 35.5
+        },
+        "precio": {
+          "type": "number",
+          "format": "float",
+          "example": 70
+        },
+        "inventario": {
+          "type": "integer",
+          "example": 100
+        },
+        "categoria": {
+          "type": "string",
+          "example": "Especialidades"
+        }
+      }
+    },
+    "OrderItemInput": {
+      "type": "object",
+      "required": [
+        "producto_id",
+        "cantidad"
+      ],
+      "properties": {
+        "producto_id": {
+          "type": "integer",
+          "example": 1
+        },
+        "cantidad": {
+          "type": "integer",
+          "example": 2
+        },
+        "preparacion": {
+          "type": "string",
+          "example": "Al mojo de ajo"
+        },
+        "notas": {
+          "type": "string",
+          "example": "Sin cebolla"
+        }
+      }
+    },
+    "OrderCreateInput": {
+      "type": "object",
+      "required": [
+        "mesa",
+        "productos"
+      ],
+      "properties": {
+        "mesa": {
+          "type": "integer",
+          "example": 4
+        },
+        "productos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrderItemInput"
+          }
+        }
+      }
+    }
+  }
+}

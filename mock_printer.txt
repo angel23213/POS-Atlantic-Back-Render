@@ -1,0 +1,542 @@
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Comanda Cocina - Mesa 3
+Fecha: 4/8/2026, 10:41:43 p.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x2] ijfiaf (Normal)
+- [x2] hola (Normal)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Ticket de Cuenta - Mesa 3
+Fecha: 4/8/2026, 10:43:03 p.m.
+----------------------------------------
+ijfiaf x2 @ $100.00 = $200.00
+hola x2 @ $6.00 = $12.00
+----------------------------------------
+Subtotal original: $212.00
+Descuento aplicado: 0%
+Total Final a Pagar: $212.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Comanda Cocina - Mesa 5
+Fecha: 9/8/2026, 12:19:52 a.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x2] hola (Normal)
+- [x1] ijfiaf (Normal)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Comanda Cocina - Mesa 2
+Fecha: 9/8/2026, 12:21:07 a.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x1] hola (Término medio) [Notas: No cebolla ]
+- [x2] ijfiaf (Normal)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Ticket de Cuenta - Mesa 2
+Fecha: 9/8/2026, 12:29:26 a.m.
+----------------------------------------
+hola x1 @ $6.00 = $6.00
+ijfiaf x2 @ $100.00 = $200.00
+----------------------------------------
+Subtotal original: $206.00
+Descuento aplicado: 0%
+Total Final a Pagar: $206.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Ticket de Cuenta - Mesa 5
+Fecha: 9/8/2026, 12:29:30 a.m.
+----------------------------------------
+hola x2 @ $6.00 = $12.00
+ijfiaf x1 @ $100.00 = $100.00
+----------------------------------------
+Subtotal original: $112.00
+Descuento aplicado: 0%
+Total Final a Pagar: $112.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA        
+========================================
+Ticket: Comanda Cocina - Mesa 1
+Fecha: 9/8/2026, 12:44:15 a.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x1] ijfiaf (Sin cebolla)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Prueba QA apagada
+Fecha: 14/8/2026, 2:38:33 a.m.
+----------------------------------------
+Contenido de prueba
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 80
+Fecha: 14/8/2026, 2:39:22 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 14/8/2026, 2:39:22 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Ticket de Cuenta - Mesa 55
+Fecha: 14/8/2026, 2:39:22 a.m.
+----------------------------------------
+Camarones Coco x1 @ $40.00 = $40.00
+----------------------------------------
+Subtotal original: $40.00
+Descuento aplicado: 0%
+Total Final a Pagar: $40.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 14/8/2026, 2:39:23 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 80
+Fecha: 14/8/2026, 2:58:12 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 14/8/2026, 2:58:13 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Ticket de Cuenta - Mesa 55
+Fecha: 14/8/2026, 2:58:13 a.m.
+----------------------------------------
+Camarones Coco x1 @ $40.00 = $40.00
+----------------------------------------
+Subtotal original: $40.00
+Descuento aplicado: 0%
+Total Final a Pagar: $40.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 14/8/2026, 2:58:13 a.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 80
+Fecha: 28/8/2026, 3:07:52 p.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 28/8/2026, 3:07:52 p.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Ticket de Cuenta - Mesa 55
+Fecha: 28/8/2026, 3:07:52 p.m.
+----------------------------------------
+Camarones Coco x1 @ $40.00 = $40.00
+----------------------------------------
+Subtotal original: $40.00
+Descuento aplicado: 0%
+Total Final a Pagar: $40.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 55
+Fecha: 28/8/2026, 3:07:52 p.m.
+----------------------------------------
+Mesero: Administrador General
+Platillos a Preparar:
+- [x1] Camarones Coco
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 3
+Fecha: 28/8/2026, 4:21:32 p.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x1] Filete Empanizado (Normal)
+- [x1] Caldo de Camarón (Normal)
+- [x1] Cazuela de Mariscos (Normal)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Adicional Cocina - Mesa 3
+Fecha: 28/8/2026, 4:22:44 p.m.
+----------------------------------------
+Nuevos Insumos:
+- [x1] Vuelve a la Vida (Adicional) (Normal)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Ticket de Cuenta - Mesa 3
+Fecha: 28/8/2026, 4:23:20 p.m.
+----------------------------------------
+Filete Empanizado x1 @ $140.00 = $140.00
+Caldo de Camarón x1 @ $110.00 = $110.00
+Cazuela de Mariscos x1 @ $130.00 = $130.00
+Vuelve a la Vida x1 @ $115.00 = $115.00
+----------------------------------------
+Subtotal original: $495.00
+Descuento aplicado: 0%
+Total Final a Pagar: $495.00
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Prueba QA apagada
+Fecha: 28/8/2026, 5:37:14 p.m.
+----------------------------------------
+Contenido de prueba
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Comanda Cocina - Mesa 5
+Fecha: 28/8/2026, 5:45:17 p.m.
+----------------------------------------
+Mesero: admin2
+Platillos a Preparar:
+- [x1] Canasta de maruscos (Sin aguacate)
+- [x1] Coctel de Camarón (Sin cebolla)
+
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Prueba FALLBACK por nombre
+Fecha: 28/8/2026, 5:55:25 p.m.
+----------------------------------------
+Cuerpo de prueba del plan B (WritePrinter por PRINTER_NAME).
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Prueba FALLBACK por nombre (POS-58C)
+Fecha: 28/8/2026, 5:56:30 p.m.
+----------------------------------------
+Plan B: bytes crudos al spooler por PRINTER_NAME via WritePrinter.
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
+
+========================================
+        POS-ATLANTIC MARISQUERÍA
+========================================
+Ticket: Prueba PLAN B
+Fecha: 28/8/2026, 5:58:58 p.m.
+----------------------------------------
+cuerpo
+========================================
+      ¡Gracias por su preferencia!
+========================================
+
+
+
+
+
