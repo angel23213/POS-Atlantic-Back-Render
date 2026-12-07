@@ -108,6 +108,31 @@ const dibujarGananciaNeta = (doc, etiqueta, monto) => {
   alMargen(doc);
 };
 
+/** Muestra clima y tipo de cambio en una franja compacta bajo el encabezado. */
+const dibujarContextoOperativo = (doc, contexto) => {
+  if (!contexto) return;
+
+  asegurarEspacio(doc, 28);
+  alMargen(doc);
+
+  const texto =
+    contexto.lineaResumen ||
+    [
+      contexto.clima?.disponible
+        ? `Clima: ${contexto.clima.condicion} (${contexto.clima.temperatura_c}°C, lluvia ${contexto.clima.lluvia_mm} mm)`
+        : 'Clima no disponible',
+      contexto.divisas?.disponible
+        ? `Tipo de cambio (${contexto.divisas.base}->${contexto.divisas.destino}): ${contexto.divisas.tasa}`
+        : 'Tipo de cambio no disponible'
+    ].join(' | ');
+
+  doc.font('Helvetica-Oblique').fontSize(9).fillColor(GRIS)
+     .text(texto, MARGEN, doc.y, { width: ANCHO_UTIL, align: 'center' });
+  doc.fillColor(NEGRO);
+  doc.moveDown(1);
+  alMargen(doc);
+};
+
 /**
  * Tabla simple con anchos proporcionales y salto de página automático.
  * @param {string[]} encabezados
@@ -194,6 +219,7 @@ exports.generateDailyReport = async (data) => {
 
   const desde = data.fechaInicio ? getFormattedDate(new Date(data.fechaInicio)) : getFormattedDate(new Date());
   dibujarEncabezado(doc, 'POS-Atlantic · Reporte Financiero Diario', `Jornada del ${desde}`);
+  dibujarContextoOperativo(doc, data.contexto);
 
   const ventasBrutas = Number(data.ventasBrutas) || 0;
   const totalPagos = Number(data.totalPagos) || 0;
@@ -248,6 +274,7 @@ exports.generateWeeklyReport = async (data) => {
 
   const desde = data.fechaInicio ? getFormattedDate(new Date(data.fechaInicio)) : '-';
   dibujarEncabezado(doc, 'POS-Atlantic · Reporte Financiero Semanal', `Periodo del ${desde} al ${getFormattedDate(new Date())}`);
+  dibujarContextoOperativo(doc, data.contexto);
 
   const ingresos = Number(data.ingresosBrutos) || 0;
   const egresos = Number(data.egresos) || 0;
@@ -336,6 +363,7 @@ exports.generateMonthlyReport = async (data) => {
 
   const desde = data.fechaInicio ? getFormattedDate(new Date(data.fechaInicio)) : '-';
   dibujarEncabezado(doc, 'POS-Atlantic · Balance Financiero Mensual', `Periodo del ${desde} al ${getFormattedDate(new Date())}`);
+  dibujarContextoOperativo(doc, data.contexto);
 
   const ingresos = Number(data.ingresosBrutos) || 0;
   const egresos = Number(data.egresos) || 0;

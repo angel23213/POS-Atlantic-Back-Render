@@ -5,6 +5,7 @@ const Order = require('../models/Order');
 const Pago = require('../models/Pago');
 const printerService = require('../services/printer_service');
 const pdfGenerator = require('../services/pdf_generator');
+const { obtenerContextoReporte } = require('../services/contextoReporteService');
 const {
   obtenerCatalogoProductos,
   descontarInventarioRemoto,
@@ -555,6 +556,8 @@ exports.generateReport = async (req, res) => {
       totalPagos += p.monto_total;
     });
 
+    const contexto = await obtenerContextoReporte({ base: 'MXN', destino: 'USD' });
+
     let pdfPath = '';
 
     if (tipo === 'diario') {
@@ -564,7 +567,8 @@ exports.generateReport = async (req, res) => {
         totalPagos,
         pedidos,
         pagos,
-        fechaInicio
+        fechaInicio,
+        contexto
       });
     } else if (tipo === 'semanal') {
       const graficaDiaria = [];
@@ -595,7 +599,8 @@ exports.generateReport = async (req, res) => {
         ingresosBrutos: ventasBrutas,
         egresos: totalPagos,
         graficaDiaria,
-        fechaInicio
+        fechaInicio,
+        contexto
       });
     } else if (tipo === 'mensual') {
       const egresosPorCategoria = {
@@ -617,7 +622,8 @@ exports.generateReport = async (req, res) => {
         ingresosBrutos: ventasBrutas,
         egresos: totalPagos,
         egresosPorCategoria,
-        fechaInicio
+        fechaInicio,
+        contexto
       });
     }
 
@@ -635,7 +641,8 @@ exports.generateReport = async (req, res) => {
       url: urlDescarga,
       tamano_bytes: fs.statSync(pdfPath).size,
       total_pedidos: pedidos.length,
-      total_pagos: pagos.length
+      total_pagos: pagos.length,
+      contexto_operativo: contexto
     });
   } catch (error) {
     console.error('Error al generar reporte PDF:', error);

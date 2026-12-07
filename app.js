@@ -12,6 +12,7 @@ const proveedorRoutes = require('./routes/proveedorRoutes');
 const pagoRoutes = require('./routes/pagoRoutes');
 const inventarioRoutes = require('./routes/inventarioRoutes');
 const impresionRoutes = require('./routes/impresionRoutes');
+const externosRoutes = require('./routes/externosRoutes');
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use('/api/proveedores', proveedorRoutes);
 app.use('/api/pagos', pagoRoutes);
 app.use('/api/inventario', inventarioRoutes);
 app.use('/api/impresion', impresionRoutes);
+app.use('/api/externos', externosRoutes);
 
 // Archivos generados por la aplicación.
 const uploadsDir = path.join(__dirname, 'uploads');
